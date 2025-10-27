@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RCN Servicio al cliente - Registro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url(https://www.semana.com/resizer/v2/C3E434BNOVBUPLTSFR57FELEBQ.jpeg?auth=30ce2622502f25c39a12102d7acc160a9b74e3f1f8eac3a39866df70b3b24d37&smart=true&quality=75&width=1280&height=720);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .form-container {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 480px;
+            color: white;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e0e0e0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 30px;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #8b2f97;
+        }
+
+        .radio-option label {
+            margin: 0;
+            cursor: pointer;
+            text-transform: capitalize;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-container input[type="text"],
+        .form-container input[type="email"],
+        .form-container input[type="password"],
+        .form-container select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-container input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-container input:focus,
+        .form-container select:focus {
+            outline: none;
+            border-color: #8b2f97;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-container select {
+            cursor: pointer;
+        }
+
+        .form-container select option {
+            background-color: #1a1a1a;
+            color: white;
+        }
+
+        /* Estilos para el selector de tipo de cuenta personalizado */
+        .custom-select-wrapper {
+            position: relative;
+        }
+
+        .custom-select {
+            display: grid;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .select-option {
+            position: relative;
+            padding: 16px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .select-option:hover {
+            border-color: rgba(139, 47, 151, 0.6);
+            background-color: rgba(139, 47, 151, 0.1);
+            transform: translateX(4px);
+        }
+
+        .select-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #8b2f97;
+        }
+
+        .select-option label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 15px;
+            flex: 1;
+        }
+
+        .select-option.selected {
+            border-color: #8b2f97;
+            background: linear-gradient(135deg, rgba(139, 47, 151, 0.3) 0%, rgba(90, 31, 97, 0.3) 100%);
+            box-shadow: 0 0 20px rgba(139, 47, 151, 0.3);
+        }
+
+        .select-option.selected::before {
+            content: '✓';
+            position: absolute;
+            right: 20px;
+            font-size: 20px;
+            color: #8b2f97;
+            font-weight: bold;
+        }
+
+        .form-container input[type="submit"] {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #8b2f97 0%, #5a1f61 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-container input[type="submit"]:hover {
+            background: linear-gradient(135deg, #a33db4 0%, #6b2573 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 47, 151, 0.4);
+        }
+
+        .form-container input[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #b0b0b0;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #8b2f97;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #a33db4;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 30px 25px;
+                max-width: 100%;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container h2 {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .form-container {
+                padding: 25px 20px;
+            }
+
+            .radio-group {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <form action="registro.php" method="POST" class="form-container">
+            <h2>Registro</h2>
+            
+            <div class="form-group">
+                <label>Sexo:</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="hombre" name="sexo" value="hombre" required>
+                        <label for="hombre">Hombre</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="mujer" name="sexo" value="mujer" required>
+                        <label for="mujer">Mujer</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="text" name="nombre" placeholder="Nombre" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="apellido" placeholder="Apellido" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="documento">Tipo de documento:</label>
+                <select id="documento" name="tipo_documento" required>
+                    <option value="">Seleccione...</option>
+                    <option value="CC">Cédula de Ciudadanía</option>
+                    <option value="CE">Cédula de Extranjería</option>
+                    <option value="NIT">Número de Identificación Tributaria</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <input type="text" name="numero_documento" placeholder="Número de documento" required>
+            </div>
+
+            <div class="form-group">
+                <input type="email" name="correo" placeholder="Correo electrónico" required>
+            </div>
+
+            <div class="form-group">
+                <input type="password" name="contraseña" placeholder="Contraseña" required>
+            </div>
+
+            <div class="form-group">
+                <input type="password" name="confirmar" placeholder="Confirmar contraseña" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tipo de cuenta:</label>
+                <div class="custom-select">
+                    <div class="select-option" data-value="usuario">
+                        <input type="radio" id="usuario" name="tipo_cuenta" value="usuario" required>
+                        <label for="usuario">Usuario</label>
+                    </div>
+                    <div class="select-option" data-value="empleado">
+                        <input type="radio" id="empleado" name="tipo_cuenta" value="empleado" required>
+                        <label for="empleado">Empleado</label>
+                    </div>
+                </div>
+            </div>
+
+            <input type="submit" value="Registrarse">
+
+            <div class="login-link">
+                <p>¿Ya tienes cuenta? <a href="RCN_Servicio_al_Cliente.html">Inicia sesión aquí</a></p>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        // Script para destacar la opción seleccionada
+        const selectOptions = document.querySelectorAll('.select-option');
+        
+        selectOptions.forEach(option => {
+            const radio = option.querySelector('input[type="radio"]');
+            
+            // Añadir evento de click a toda la opción
+            option.addEventListener('click', function() {
+                // Remover la clase 'selected' de todas las opciones
+                selectOptions.forEach(opt => opt.classList.remove('selected'));
+                
+                // Añadir la clase 'selected' a la opción clickeada
+                this.classList.add('selected');
+                
+                // Marcar el radio button
+                radio.checked = true;
+            });
+            
+            // También manejar el cambio directo del radio button
+            radio.addEventListener('change', function() {
+                selectOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+            });
+        });
+    </script>
+</body>
+</html>

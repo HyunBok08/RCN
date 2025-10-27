@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RCN Empleados</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+  <!-- HEADER -->
+  <header class="rcn-header">
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Logo_RCN_Televisi%C3%B3n.png"  />
+    </div>
+ 
+
+    <nav class="main-nav">
+      <button onclick="navigateTo('index_empleados.html')">Inicio</button>
+      <button onclick="navigateTo('servicios_empleados.html')">Servicios</button>
+      <button onclick="navigateTo('https://www.canalrcn.com/co')">Canal RCN</button>
+    </nav>
+        <div class="header-icons">
+    </div>
+  </header>
+
+   <script>
+    function navigateTo(page) {
+      window.location.href = page;
+    }
+  </script>
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGALAND 2025 - Administración</title>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="top: 10%; left: 10%; width: 60px; height: 60px; animation-delay: 0s;"></div>
+        <div class="floating-element" style="top: 20%; right: 10%; width: 40px; height: 40px; animation-delay: 1s;"></div>
+        <div class="floating-element" style="bottom: 20%; left: 20%; width: 50px; height: 50px; animation-delay: 2s;"></div>
+        <div class="floating-element" style="bottom: 10%; right: 20%; width: 30px; height: 30px; animation-delay: 3s;"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎵 MEGALAND 2025 🎵</h1>
+            <div class="subtitle">Panel de Administración</div>
+        </div>
+
+        <div class="main-content">
+            <div class="navigation">
+            </div>
+
+            <h2>👥 Panel de Administración</h2>
+            <p style="margin-bottom: 30px; font-size: 1.1rem; color: #666;">Gestión de reservas y usuarios registrados</p>
+
+            <!-- Estadísticas -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalReservations">0</div>
+                    <div class="stat-label">📊 Total Reservas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalRevenue">$0</div>
+                    <div class="stat-label">💰 Ingresos Totales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalTickets">0</div>
+                    <div class="stat-label">🎫 Boletos Vendidos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="averageTicket">$0</div>
+                    <div class="stat-label">📈 Ticket Promedio</div>
+                </div>
+            </div>
+
+            <!-- Controles -->
+            <div class="controls-section">
+                <div class="control-group">
+                    <label>🔍 Buscar:</label>
+                    <input type="text" id="searchInput" placeholder="Nombre, email o teléfono..." oninput="filterReservations()">
+                </div>
+                <div class="control-group">
+                    <label>📍 Filtrar por localidad:</label>
+                    <select id="localidadFilter" onchange="filterReservations()">
+                        <option value="">Todas las localidades</option>
+                        <option value="GENERAL">General</option>
+                        <option value="NORTE ALTA">Norte Alta</option>
+                        <option value="NORTE BAJA">Norte Baja</option>
+                        <option value="ORIENTAL NORTE ALTA* MENORES (-12 AÑOS)">Oriental Norte Alta* Menores</option>
+                        <option value="ORIENTAL ALTA* MENORES (-12 AÑOS)">Oriental Alta* Menores</option>
+                        <option value="ORIENTAL BAJA* MENORES (-12 AÑOS)">Oriental Baja* Menores</option>
+                        <option value="OCCIDENTAL ALTA">Occidental Alta</option>
+                        <option value="OCCIDENTAL BAJA">Occidental Baja</option>
+                        <option value="VIP">VIP</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <button class="btn btn-export" onclick="exportToCSV()">📥 Exportar CSV</button>
+                </div>
+            </div>
+
+            <!-- Tabla de reservas -->
+            <div class="table-container">
+                <table class="reservations-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>👤 Usuario</th>
+                            <th>📧 Email</th>
+                            <th>📱 Teléfono</th>
+                            <th>🎂 Edad</th>
+                            <th>📍 Localidad</th>
+                            <th>📅 Fecha Evento</th>
+                            <th>👥 Cantidad</th>
+                            <th>💰 Total</th>
+                            <th>📊 Estado</th>
+                            <th>🕐 Fecha Reserva</th>
+                            <th>⚡ Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservationsTableBody">
+                        <tr>
+                            <td colspan="12" class="empty-state">
+                                <h3>📋 No hay reservas registradas</h3>
+                                <p>Las reservas aparecerán aquí cuando los usuarios hagan sus reservaciones.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <div class="notification-content"></div>
+        <button class="notification-close" onclick="closeNotification()" title="Cerrar notificación">×</button>
+    </div>
+
+      <!-- FOOTER -->
+  <footer class="rcn-footer">
+    <p>Síguenos por nuestras redes</p>
+    <div class="icons">
+      <span>📘</span>
+      <span>✖️</span>
+      <span>📸</span>
+      <span>🎵</span>
+      <span>🟢</span>
+      <span>▶️</span>
+    </div>
+
+    <div class="footer-columns">
+      <div>
+        <h4>Portal Corporativo</h4>
+        <ul>
+          <li>Atención al televidente</li>
+          <li>Responsabilidad Social</li>
+          <li>Prensa RCN</li>
+          <li>Línea ética</li>
+          <li>Atención al inversionista</li>
+          <li>Código de autorregulación</li>
+          <li>OBA</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nuestros Portales</h4>
+        <ul>
+          <li>Canal RCN</li>
+          <li>Zona interactiva</li>
+          <li>Noticias RCN</li>
+          <li>SuperLike</li>
+          <li>Market RCN</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Portales Aliados</h4>
+        <ul>
+          <li>Estudios RCN</li>
+          <li>RCN Comerciales</li>
+          <li>RCN Radio</li>
+          <li>La República</li>
+          <li>Win Sports</li>
+          <li>NTN 24</li>
+          <li>TDT</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Términos de Uso | Política de privacidad | Ayuda</p>
+      <p class="product">Un producto de Canal RCN TELEVISIÓN 2025</p>
+    </div>
+  </footer>
+
+
+
+<script>
+let reservations = [];
+let filteredReservations = [];
+
+// 🔹 Cargar reservas desde la base de datos
+function loadReservations() {
+    fetch('../obtener_reservas.php')
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                showNotification(data.error, 'error');
+                return;
+            }
+
+            // Mapear datos usando exactamente los mismos nombres de campo del formulario
+            reservations = data.map(r => ({
+                id: r.id,
+                fullName: r.nombre_completo,
+                email: r.email,
+                phone: r.telefono,
+                age: r.edad,
+                localidad: r.tipo_boleta, // La localidad está guardada en tipo_boleta
+                fechaEvento: r.dia_preferido, // La fecha del evento está en dia_preferido
+                ticketQuantity: parseInt(r.cantidad) || 0,
+                totalAmount: parseFloat(r.precio_boleta || r.total || 0),
+                status: r.estado || 'Pendiente',
+                reservationDate: r.fecha_reserva
+            }));
+
+            filteredReservations = [...reservations];
+            updateAdminPanel();
+        })
+        .catch(error => {
+            console.error('Error al cargar reservas:', error);
+            showNotification('Error al cargar reservas desde el servidor', 'error');
+        });
+}
+
+// 🔹 Actualizar panel de administración
+function updateAdminPanel() {
+    const tbody = document.getElementById('reservationsTableBody');
+    if (filteredReservations.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="12" class="empty-state">
+                    <h3>${reservations.length === 0 ? '📋 No hay reservas registradas' : '❌ No se encontraron resultados'}</h3>
+                    <p>${reservations.length === 0 ? 'Las reservas aparecerán aquí cuando los usuarios hagan sus reservaciones.' : 'Intenta con otros filtros de búsqueda.'}</p>
+                </td>
+            </tr>`;
+    } else {
+        tbody.innerHTML = filteredReservations.map((r, index) => `
+            <tr>
+                <td>${r.id}</td>
+                <td><strong>${r.fullName}</strong></td>
+                <td>${r.email}</td>
+                <td>${r.phone}</td>
+                <td>${r.age}</td>
+                <td><span style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 4px 8px; border-radius: 10px; font-size: 0.75rem; display: inline-block; max-width: 200px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" title="${r.localidad}">${r.localidad}</span></td>
+                <td>${r.fechaEvento}</td>
+                <td>${r.ticketQuantity}</td>
+                <td><strong>$${r.totalAmount}</strong></td>
+                <td><span class="status-badge status-confirmed">${r.status}</span></td>
+                <td>${r.reservationDate}</td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn btn-small btn-danger" onclick="deleteReservation(${r.id}, '${r.fullName}')">🗑️</button>
+                    </div>
+                </td>
+            </tr>`).join('');
+    }
+
+    updateStatistics();
+}
+
+// 🔹 Actualizar estadísticas
+function updateStatistics() {
+    const totalReservations = reservations.length;
+    const totalRevenue = reservations.reduce((sum, r) => {
+        const amount = parseFloat(r.totalAmount) || 0;
+        return sum + amount;
+    }, 0);
+    const totalTickets = reservations.reduce((sum, r) => sum + (parseInt(r.ticketQuantity) || 0), 0);
+    const averageTicket = totalReservations > 0 ? Math.round(totalRevenue / totalReservations) : 0;
+
+    document.getElementById('totalReservations').textContent = totalReservations;
+    document.getElementById('totalRevenue').textContent = '$' + totalRevenue.toLocaleString('es-CO');
+    document.getElementById('totalTickets').textContent = totalTickets;
+    document.getElementById('averageTicket').textContent = '$' + averageTicket.toLocaleString('es-CO');
+}
+
+// 🔹 Filtrar reservas
+function filterReservations() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const localidadFilter = document.getElementById('localidadFilter').value.toLowerCase();
+
+    filteredReservations = reservations.filter(r => {
+        const matchesSearch =
+            r.fullName.toLowerCase().includes(searchTerm) ||
+            r.email.toLowerCase().includes(searchTerm) ||
+            r.phone.toLowerCase().includes(searchTerm) ||
+            r.localidad.toLowerCase().includes(searchTerm);
+
+        const matchesLocalidad = !localidadFilter || r.localidad.toLowerCase().includes(localidadFilter);
+
+        return matchesSearch && matchesLocalidad;
+    });
+
+    updateAdminPanel();
+}
+
+// 🔹 Eliminar una reserva (desde la base de datos)
+function deleteReservation(id, name) {
+    if (confirm(`¿Estás seguro de que deseas eliminar la reserva de ${name}?`)) {
+        fetch('../eliminar_reserva.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `id=${id}`
+        })
+        .then(response => response.text())
+        .then(data => {
+            showNotification(`🗑️ ${data}`);
+            loadReservations();
+        })
+        .catch(error => showNotification('❌ Error al eliminar la reserva', 'error'));
+    }
+}
+
+// 🔹 Exportar a CSV mejorado para Excel
+function exportToCSV() {
+    if (filteredReservations.length === 0) {
+        showNotification('No hay datos para exportar', 'error');
+        return;
+    }
+
+    // Encabezados con codificación UTF-8 BOM para caracteres especiales
+    const headers = ['ID', 'Nombre Completo', 'Correo Electrónico', 'Teléfono', 'Edad', 'Localidad', 'Fecha del Evento', 'Cantidad de Boletos', 'Total (COP)', 'Estado', 'Fecha de Reserva'];
+    
+    // Función para escapar correctamente los valores CSV
+    const escapeCSV = (value) => {
+        if (value === null || value === undefined) return '';
+        
+        // Convertir a string
+        let stringValue = String(value);
+        
+        // Si contiene comas, comillas, saltos de línea o punto y coma, envolver en comillas
+        if (stringValue.includes(',') || stringValue.includes('"') || stringValue.includes('\n') || stringValue.includes(';')) {
+            // Escapar comillas dobles duplicándolas
+            stringValue = stringValue.replace(/"/g, '""');
+            return `"${stringValue}"`;
+        }
+        
+        return stringValue;
+    };
+
+    // Construir las filas del CSV
+    const rows = filteredReservations.map(r => [
+        escapeCSV(r.id),
+        escapeCSV(r.fullName),
+        escapeCSV(r.email),
+        escapeCSV(r.phone),
+        escapeCSV(r.age),
+        escapeCSV(r.localidad),
+        escapeCSV(r.fechaEvento),
+        escapeCSV(r.ticketQuantity),
+        escapeCSV(r.totalAmount), // Sin el símbolo $ para que Excel lo reconozca como número
+        escapeCSV(r.status),
+        escapeCSV(r.reservationDate)
+    ].join(','));
+
+    // UTF-8 BOM (Byte Order Mark) para que Excel reconozca correctamente los caracteres especiales
+    const BOM = '\uFEFF';
+    
+    // Unir encabezados y filas
+    const csvContent = BOM + [headers.join(','), ...rows].join('\n');
+
+    // Crear y descargar el archivo
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const timestamp = new Date().toISOString().split('T')[0];
+    
+    link.href = URL.createObjectURL(blob);
+    link.download = `MEGALAND_2025_Reservas_${timestamp}.csv`;
+    link.click();
+    
+    // Limpiar
+    URL.revokeObjectURL(link.href);
+
+    showNotification(`📥 Archivo CSV exportado correctamente (${filteredReservations.length} registros)`);
+}
+
+// 🔹 Función alternativa: Exportar a Excel (XLSX) usando una tabla HTML
+function exportToExcel() {
+    if (filteredReservations.length === 0) {
+        showNotification('No hay datos para exportar', 'error');
+        return;
+    }
+
+    // Crear tabla HTML temporal
+    let tableHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre Completo</th>
+                    <th>Correo Electrónico</th>
+                    <th>Teléfono</th>
+                    <th>Edad</th>
+                    <th>Localidad</th>
+                    <th>Fecha del Evento</th>
+                    <th>Cantidad de Boletos</th>
+                    <th>Total (COP)</th>
+                    <th>Estado</th>
+                    <th>Fecha de Reserva</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    filteredReservations.forEach(r => {
+        tableHTML += `
+            <tr>
+                <td>${r.id}</td>
+                <td>${r.fullName}</td>
+                <td>${r.email}</td>
+                <td>${r.phone}</td>
+                <td>${r.age}</td>
+                <td>${r.localidad}</td>
+                <td>${r.fechaEvento}</td>
+                <td>${r.ticketQuantity}</td>
+                <td>${r.totalAmount}</td>
+                <td>${r.status}</td>
+                <td>${r.reservationDate}</td>
+            </tr>
+        `;
+    });
+
+    tableHTML += `
+            </tbody>
+        </table>
+    `;
+
+    // Crear archivo Excel desde HTML
+    const blob = new Blob([tableHTML], { type: 'application/vnd.ms-excel' });
+    const link = document.createElement('a');
+    const timestamp = new Date().toISOString().split('T')[0];
+    
+    link.href = URL.createObjectURL(blob);
+    link.download = `MEGALAND_2025_Reservas_${timestamp}.xls`;
+    link.click();
+    
+    // Limpiar
+    URL.revokeObjectURL(link.href);
+
+    showNotification(`📊 Archivo Excel exportado correctamente (${filteredReservations.length} registros)`);
+}
+
+// 🔹 Notificaciones
+function showNotification(message, type = 'success') {
+    const notification = document.getElementById('notification');
+    const notificationContent = notification.querySelector('.notification-content');
+
+    notificationContent.textContent = message;
+    notification.style.background = type === 'error'
+        ? 'linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%)'
+        : 'linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%)';
+
+    notification.classList.add('show');
+    clearTimeout(window.notificationTimeout);
+    window.notificationTimeout = setTimeout(closeNotification, 5000);
+}
+
+function closeNotification() {
+    document.getElementById('notification').classList.remove('show');
+}
+
+// 🔹 Autoactualizar cada 30 segundos
+setInterval(loadReservations, 30000);
+window.addEventListener('load', loadReservations);
+</script>
+
+</body>
+</html>

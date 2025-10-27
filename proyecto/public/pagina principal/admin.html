@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RCN Servicio al cliente</title>
+  <link rel="stylesheet" href="css/admin_usuario.css">
+</head>
+
+  <!-- HEADER -->
+  <header class="rcn-header">
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Logo_RCN_Televisi%C3%B3n.png"  />
+    </div>
+ 
+
+    <nav class="main-nav">
+      <button onclick="navigateTo('INDEX2.html')">Inicio</button>
+      <button onclick="navigateTo('SERVICIOS.html')">Servicios</button>
+      <button onclick="navigateTo('AYUDA.html')">Ayuda</button>
+      <button onclick="navigateTo('https://www.canalrcn.com/co')">Canal RCN</button>
+    </nav>
+    <div class="header-icons">
+    </div>
+  </header>
+
+   <script>
+    function navigateTo(page) {
+      window.location.href = page;
+    }
+  </script>
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGALAND 2025 - Administración</title>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="top: 10%; left: 10%; width: 60px; height: 60px; animation-delay: 0s;"></div>
+        <div class="floating-element" style="top: 20%; right: 10%; width: 40px; height: 40px; animation-delay: 1s;"></div>
+        <div class="floating-element" style="bottom: 20%; left: 20%; width: 50px; height: 50px; animation-delay: 2s;"></div>
+        <div class="floating-element" style="bottom: 10%; right: 20%; width: 30px; height: 30px; animation-delay: 3s;"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎵 MEGALAND 2025 🎵</h1>
+            <div class="subtitle">Panel de Administración</div>
+        </div>
+
+        <div class="main-content">
+            <div class="navigation">
+                <a href="servicios_TOMORROWLAND.html" class="nav-link">🎫 Reservar Boletos</a>
+            </div>
+
+            <h2>Panel de Administración</h2>
+            <p style="margin-bottom: 30px; font-size: 1.1rem; color: #666;">Gestiona tus reservas</p>
+
+
+            <!-- Tabla de reservas -->
+            <div class="table-container">
+                <table class="reservations-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>👤 Usuario</th>
+                            <th>📧 Email</th>
+                            <th>📱 Teléfono</th>
+                            <th>🎂 Edad</th>
+                            <th>📍 Localidad</th>
+                            <th>📅 Fecha Evento</th>
+                            <th>👥 Cantidad</th>
+                            <th>💰 Total</th>
+                            <th>📊 Estado</th>
+                            <th>🕐 Fecha Reserva</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservationsTableBody">
+                        <tr>
+                            <td colspan="11" class="empty-state">
+                                <h3>No hay reservas registradas</h3>
+                                <p>Las reservas aparecerán aquí cuando hagas una reservacion.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <div class="notification-content"></div>
+        <button class="notification-close" onclick="closeNotification()" title="Cerrar notificación">×</button>
+    </div>
+
+
+  <!-- FOOTER -->
+  <footer class="rcn-footer">
+    <p>Síguenos por nuestras redes</p>
+    <div class="icons">
+      <span>📘</span>
+      <span>✖️</span>
+      <span>📸</span>
+      <span>🎵</span>
+      <span>🟢</span>
+      <span>▶️</span>
+    </div>
+
+    <div class="footer-columns">
+      <div>
+        <h4>Portal Corporativo</h4>
+        <ul>
+          <li>Atención al televidente</li>
+          <li>Responsabilidad Social</li>
+          <li>Prensa RCN</li>
+          <li>Línea ética</li>
+          <li>Atención al inversionista</li>
+          <li>Código de autorregulación</li>
+          <li>OBA</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nuestros Portales</h4>
+        <ul>
+          <li>Canal RCN</li>
+          <li>Zona interactiva</li>
+          <li>Noticias RCN</li>
+          <li>SuperLike</li>
+          <li>Market RCN</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Portales Aliados</h4>
+        <ul>
+          <li>Estudios RCN</li>
+          <li>RCN Comerciales</li>
+          <li>RCN Radio</li>
+          <li>La República</li>
+          <li>Win Sports</li>
+          <li>NTN 24</li>
+          <li>TDT</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Términos de Uso | Política de privacidad | Ayuda</p>
+      <p class="product">Un producto de Canal RCN TELEVISIÓN 2025</p>
+    </div>
+  </footer>
+
+  
+    <script>
+    async function loadReservations() {
+        try {
+            const response = await fetch('../obtener_reservas.php');
+            const data = await response.json();
+
+            if (data.error) {
+                showNotification(data.error, 'error');
+                return;
+            }
+
+            const tbody = document.getElementById('reservationsTableBody');
+
+            if (data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="11" class="empty-state">
+                            <h3>No hay reservas registradas</h3>
+                            <p>Las reservas aparecerán aquí cuando hagas una reservación.</p>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                tbody.innerHTML = data.map(r => `
+                    <tr>
+                        <td>${r.id}</td>
+                        <td><strong>${r.nombre_completo}</strong></td>
+                        <td>${r.email}</td>
+                        <td>${r.telefono}</td>
+                        <td>${r.edad}</td>
+                        <td><span style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 4px 8px; border-radius: 10px; font-size: 0.75rem; display: inline-block; max-width: 180px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" title="${r.tipo_boleta}">${r.tipo_boleta}</span></td>
+                        <td>${r.dia_preferido}</td>
+                        <td>${r.cantidad}</td>
+                        <td><strong>$${r.precio_boleta || r.total || 0}</strong></td>
+                        <td><span style="background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%); color: white; padding: 4px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">${r.estado ?? 'Pendiente'}</span></td>
+                        <td>${r.fecha_reserva}</td>
+                    </tr>
+                `).join('');
+            }
+        } catch (error) {
+            showNotification("Error al cargar las reservas desde el servidor", 'error');
+            console.error(error);
+        }
+    }
+
+    // Mostrar notificación
+    function showNotification(message, type = 'success') {
+        const notification = document.getElementById('notification');
+        const notificationContent = notification.querySelector('.notification-content');
+
+        notificationContent.textContent = message;
+        notification.style.background = type === 'error'
+            ? 'linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%)'
+            : 'linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%)';
+
+        notification.classList.add('show');
+
+        clearTimeout(window.notificationTimeout);
+        window.notificationTimeout = setTimeout(() => closeNotification(), 5000);
+    }
+
+    function closeNotification() {
+        const notification = document.getElementById('notification');
+        notification.classList.remove('show');
+        clearTimeout(window.notificationTimeout);
+    }
+
+    window.addEventListener('load', loadReservations);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RCN Servicio al cliente</title>
+  <link rel="stylesheet" href="css/TOMORROWLAND.CSS"> 
+</head>
+
+  <style>
+    .ticket-row {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .ticket-row:hover {
+      background: rgba(0, 255, 204, 0.05) !important;
+    }
+    
+    .ticket-row.selected {
+      background: rgba(0, 255, 204, 0.2) !important;
+      transform: scale(1.02);
+      box-shadow: 0 5px 15px rgba(0, 255, 204, 0.3);
+    }
+
+     .rcn-footer {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 40px 20px 20px;
+      color: white;
+    }
+
+    .rcn-footer p {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 40px;
+      font-size: 1.5rem;
+    }
+
+    .icons span {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .icons span:hover {
+      transform: scale(1.2);
+      filter: drop-shadow(0 0 10px #00ffcc);
+    }
+
+    .footer-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto 30px;
+    }
+
+    .footer-columns h4 {
+      color: #00ffcc;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+
+    .footer-columns ul {
+      list-style: none;
+    }
+
+    .footer-columns li {
+      margin-bottom: 10px;
+      opacity: 0.8;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .footer-columns li:hover {
+      opacity: 1;
+      color: #00ffcc;
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-bottom p {
+      margin: 10px 0;
+      opacity: 0.7;
+    }
+
+    .product {
+      font-weight: bold;
+      color: #00ffcc !important;
+    }
+
+    @media (max-width: 768px) {
+      .slide {
+        height: 400px;
+        padding: 30px;
+      }
+
+      .slide h2 {
+        font-size: 32px;
+      }
+
+      .slide p {
+        font-size: 16px;
+      }
+
+      .welcome-section h1 {
+        font-size: 2rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .main-nav {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item {
+        height: 300px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+    }
+  </style>
+
+<body>
+  <!-- HEADER -->
+  <header class="rcn-header">
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Logo_RCN_Televisi%C3%B3n.png"  />
+    </div>
+
+    <nav class="main-nav">
+      <button onclick="navigateTo('INDEX2.html')">Inicio</button>
+      <button onclick="navigateTo('SERVICIOS.html')">Servicios</button>
+      <button onclick="navigateTo('AYUDA.html')">Ayuda</button>
+      <button onclick="navigateTo('https://www.canalrcn.com/co')">Canal RCN</button>
+    </nav>
+    
+    <div class="header-icons">
+    </div>
+  </header>
+
+  <script>
+    function navigateTo(page) {
+      window.location.href = page;
+    }
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        fetch("php/obtener_reservas.php")
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert("Debes iniciar sesión para ver tus reservas.");
+                    return;
+                }
+
+                const contenedor = document.getElementById("lista-reservas");
+                contenedor.innerHTML = "";
+
+                data.forEach(reserva => {
+                    const item = document.createElement("div");
+                    item.classList.add("reserva-item");
+                    item.innerHTML = `
+                        <p><b>Nombre:</b> ${reserva.nombre_completo}</p>
+                        <p><b>Email:</b> ${reserva.email}</p>
+                        <p><b>Teléfono:</b> ${reserva.telefono}</p>
+                        <p><b>Día preferido:</b> ${reserva.dia_preferido}</p>
+                        <p><b>Estado:</b> ${reserva.estado ?? "Pendiente"}</p>
+                        <hr>
+                    `;
+                    contenedor.appendChild(item);
+                });
+            })
+            .catch(error => console.error("Error al obtener reservas:", error));
+    });
+  </script>
+
+  <div class="floating-elements">
+      <div class="floating-element" style="top: 10%; left: 10%; width: 60px; height: 60px; animation-delay: 0s;"></div>
+      <div class="floating-element" style="top: 20%; right: 10%; width: 40px; height: 40px; animation-delay: 1s;"></div>
+      <div class="floating-element" style="bottom: 20%; left: 20%; width: 50px; height: 50px; animation-delay: 2s;"></div>
+      <div class="floating-element" style="bottom: 10%; right: 20%; width: 30px; height: 30px; animation-delay: 3s;"></div>
+  </div>
+
+  <div class="container">
+      <div class="header">
+          <h1>🎵 MEGALAND 2025 🎵</h1>
+          <div class="subtitle">El festival de música urbana, pop y popular más Grande del país</div>
+          <div class="date">29 de noviembre 2025 | Estadio El Campín, Bogotá</div>
+      </div>
+
+      <div class="main-content">
+          <div class="navigation">
+              <a href="admin.html" class="nav-link"> Administración</a>
+          </div>
+
+          <div id="lista-reservas"></div>
+
+          <h2>🎟️ Agenda tu Experiencia Musical</h2>
+          <p style="margin-bottom: 30px; font-size: 1.1rem; color: #666;">Únete a la experiencia musical más increíble del año con nuestros mejores artistas del momento.</p>
+
+          <!-- TABLA DE PRECIOS SELECCIONABLE -->
+          <div style="overflow-x: auto; margin-bottom: 30px; background: rgba(39, 5, 108, 0.375); padding: 20px; border-radius: 15px;">
+              <h3 style="color: #000000; text-align: center; margin-bottom: 10px; font-size: 1.8rem;">🎟️ Selecciona tu Localidad</h3>
+              <p style="text-align: center; color: rgba(255,255,255,0.7); margin-bottom: 20px;">Haz clic en la fila para seleccionar tu boleto</p>
+              
+              <table id="ticketTable" style="width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.03); border-radius: 10px; overflow: hidden;">
+                  <thead>
+                      <tr style="background: rgba(0, 255, 204, 0.2);">
+                          <th style="padding: 15px; text-align: left; color: #000000; border-bottom: 2px solid rgba(0, 255, 204, 0.3); font-size: 1rem;">Localidad</th>
+                          <th style="padding: 15px; text-align: center; color: #000000; border-bottom: 2px solid rgba(0, 255, 204, 0.3); font-size: 1rem;">Precio</th>
+                          <th style="padding: 15px; text-align: center; color: #000000; border-bottom: 2px solid rgba(0, 255, 204, 0.3); font-size: 1rem;">Servicio</th>
+                          <th style="padding: 15px; text-align: center; color: #000000; border-bottom: 2px solid rgba(0, 255, 204, 0.3); font-size: 1rem;">Precio Full</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr class="ticket-row" data-type="general" data-price="39000" data-name="General">
+                          <td style="padding: 12px; color: white;"><span style="display: inline-block; width: 12px; height: 12px; background: #4ade80; border-radius: 3px; margin-right: 8px;"></span>GENERAL</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$32.000</td>
+                          <td style="padding: 12px; text-align: center; color: white;">7.000</td>
+                          <td style="padding: 12px; text-align: center; color: #b4e6dc; font-weight: bold; font-size: 1.1rem;">$39.000</td>
+                      </tr>
+                      <tr class="ticket-row" data-type="norte-alta" data-price="39000" data-name="Norte Alta">
+                          <td style="padding: 12px; color: white;"><span style="display: inline-block; width: 12px; height: 12px; background: #60a5fa; border-radius: 3px; margin-right: 8px;"></span>NORTE ALTA</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$32.000</td>
+                          <td style="padding: 12px; text-align: center; color: white;">7.000</td>
+                          <td style="padding: 12px; text-align: center; color: #b4e6dc; font-weight: bold; font-size: 1.1rem;">$39.000</td>
+                      </tr>
+                      <tr class="ticket-row" data-type="norte-baja" data-price="39000" data-name="Norte Baja">
+                          <td style="padding: 12px; color: white;"><span style="display: inline-block; width: 12px; height: 12px; background: #fb923c; border-radius: 3px; margin-right: 8px;"></span>NORTE BAJA</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$32.000</td>
+                          <td style="padding: 12px; text-align: center; color: white;">7.000</td>
+                          <td style="padding: 12px; text-align: center; color: #b4e6dc; font-weight: bold; font-size: 1.1rem;">$39.000</td>
+                      </tr>
+                      <tr class="ticket-row" data-type="oriental-norte-alta" data-price="53000" data-name="Oriental Norte Alta (Menores)">
+                          <td style="padding: 12px; color: white;"><span style="display: inline-block; width: 12px; height: 12px; background: #94a3b8; border-radius: 3px; margin-right: 8px;"></span>ORIENTAL NORTE ALTA* MENORES (-12 AÑOS)</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$44.000</td>
+                          <td style="padding: 12px; text-align: center; color: white;">9.000</td>
+                          <td style="padding: 12px; text-align: center; color: #b4e6dc; font-weight: bold; font-size: 1.1rem;">$53.000</td>
+                      </tr>
+                      <tr class="ticket-row" data-type="oriental-alta" data-price="58000" data-name="Oriental Alta (Menores)">
+                          <td style="padding: 12px; color: white;"><span style="display: inline-block; width: 12px; height: 12px; background: #22d3ee; border-radius: 3px; margin-right: 8px;"></span>ORIENTAL ALTA* MENORES (-12 AÑOS)</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$48.000</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$10.000</td>
+                          <td style="padding: 12px; text-align: center; color: #b4e6dc; font-weight: bold; font-size: 1.1rem;">$58.000</td>
+                      </tr>
+                      <tr class="ticket-row" data-type="oriental-baja" data-price="68000" data-name="Oriental Baja (Menores)">
+                          <td style="padding: 12px; color: white;"><span style="display: inline-block; width: 12px; height: 12px; background: #bef264; border-radius: 3px; margin-right: 8px;"></span>ORIENTAL BAJA* MENORES (-12 AÑOS)</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$56.000</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$12.000</td>
+                          <td style="padding: 12px; text-align: center; color: #b4e6dc; font-weight: bold; font-size: 1.1rem;">$68.000</td>
+                      </tr>
+                      <tr class="ticket-row" data-type="occidental-alta" data-price="73000" data-name="Occidental Alta">
+                          <td style="padding: 12px; color: white;"><span style="display: inline-block; width: 12px; height: 12px; background: #f87171; border-radius: 3px; margin-right: 8px;"></span>OCCIDENTAL ALTA</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$60.000</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$13.000</td>
+                          <td style="padding: 12px; text-align: center; color: #b4e6dc; font-weight: bold; font-size: 1.1rem;">$73.000</td>
+                      </tr>
+                      <tr class="ticket-row" data-type="occidental-baja" data-price="77000" data-name="Occidental Baja">
+                          <td style="padding: 12px; color: white;"><span style="display: inline-block; width: 12px; height: 12px; background: #fb923c; border-radius: 3px; margin-right: 8px;"></span>OCCIDENTAL BAJA</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$64.000</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$13.000</td>
+                          <td style="padding: 12px; text-align: center; color: #b4e6dc; font-weight: bold; font-size: 1.1rem;">$77.000</td>
+                      </tr>
+                      <tr class="ticket-row" data-type="vip" data-price="135000" data-name="VIP">
+                          <td style="padding: 12px; color: white;"><span style="display: inline-block; width: 12px; height: 12px; background: #a78bfa; border-radius: 3px; margin-right: 8px;"></span>VIP</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$112.000</td>
+                          <td style="padding: 12px; text-align: center; color: white;">$23.000</td>
+                          <td style="padding: 12px; text-align: center; color: #b4e6dc; font-weight: bold; font-size: 1.1rem;">$135.000</td>
+                      </tr>
+                  </tbody>
+              </table>
+              <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 15px; font-style: italic; text-align: center;">*Evento para mayores de 12 años</p>
+          </div>
+
+          <form id="bookingForm">
+              <div class="form-row">
+                  <div class="form-group">
+                      <label> Nombre Completo</label>
+                      <input type="text" id="fullName" required placeholder="Tu nombre completo">
+                  </div>
+                  <div class="form-group">
+                      <label> Correo Electrónico</label>
+                      <input type="email" id="email" required placeholder="tu@email.com">
+                  </div>
+              </div>
+
+              <div class="form-row">
+                  <div class="form-group">
+                      <label> Teléfono</label>
+                      <input type="tel" id="phone" maxlength="10" pattern="[0-9]{10}" required placeholder="3001234567">
+                  </div>
+                  <div class="form-group">
+                      <label> Edad</label>
+                      <input type="number" id="age" min="16" required placeholder="18">
+                  </div>
+              </div>
+
+              <div class="form-group">
+                  <label> Selecciona tu Boleto</label>
+                  <p style="color: #666; font-size: 0.95rem; margin-top: -10px; margin-bottom: 15px;">Selecciona una localidad de la tabla de arriba ☝️</p>
+              </div>
+
+              <div class="form-row">
+                  <div class="form-group">
+                      <label> Confirma la Fecha</label>
+                      <input type="text" id="preferredDay" value="29 de noviembre 2025" readonly style="background: rgba(255,255,255,0.1); cursor: not-allowed;">
+                  </div>
+                  <div class="form-group">
+                      <label> Cantidad de Boletos</label>
+                      <select id="ticketQuantity" required>
+                          <option value="">Selecciona cantidad</option>
+                          <option value="1">1 Boleto</option>
+                          <option value="2">2 Boletos</option>
+                          <option value="3">3 Boletos</option>
+                          <option value="4">4 Boletos</option>
+                          <option value="5">5 Boletos</option>
+                      </select>
+                  </div>
+              </div>
+
+              <button type="submit" class="btn"> Reservar Mis Boletos Ahora</button>
+          </form>
+      </div>
+  </div>
+
+  <div id="notification" class="notification">
+      <div class="notification-content"></div>
+      <button class="notification-close" onclick="closeNotification()" title="Cerrar notificación">×</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="rcn-footer">
+    <p>Síguenos por nuestras redes</p>
+    <div class="icons">
+      <span>📘</span>
+      <span>✖️</span>
+      <span>📸</span>
+      <span>🎵</span>
+      <span>🟢</span>
+      <span>▶️</span>
+    </div>
+
+    <div class="footer-columns">
+      <div>
+        <h4>Portal Corporativo</h4>
+        <ul>
+          <li>Atención al televidente</li>
+          <li>Responsabilidad Social</li>
+          <li>Prensa RCN</li>
+          <li>Línea ética</li>
+          <li>Atención al inversionista</li>
+          <li>Código de autorregulación</li>
+          <li>OBA</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nuestros Portales</h4>
+        <ul>
+          <li>Canal RCN</li>
+          <li>Zona interactiva</li>
+          <li>Noticias RCN</li>
+          <li>SuperLike</li>
+          <li>Market RCN</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Portales Aliados</h4>
+        <ul>
+          <li>Estudios RCN</li>
+          <li>RCN Comerciales</li>
+          <li>RCN Radio</li>
+          <li>La República</li>
+          <li>Win Sports</li>
+          <li>NTN 24</li>
+          <li>TDT</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Términos de Uso | Política de privacidad | Ayuda</p>
+      <p class="product">Un producto de Canal RCN TELEVISIÓN 2025</p>
+    </div>
+  </footer>
+
+  <script>
+      let selectedTicketType = null;
+      let selectedTicketPrice = 0;
+      let selectedTicketName = '';
+
+      // Selección de boletos desde la tabla
+      document.querySelectorAll('.ticket-row').forEach(row => {
+          row.addEventListener('click', function() {
+              // Remover selección previa
+              document.querySelectorAll('.ticket-row').forEach(r => {
+                  r.classList.remove('selected');
+              });
+              
+              // Aplicar selección a la fila clickeada
+              this.classList.add('selected');
+              
+              selectedTicketType = this.dataset.type;
+              selectedTicketPrice = parseInt(this.dataset.price);
+              selectedTicketName = this.dataset.name;
+              
+              // Scroll suave al formulario
+              document.getElementById('bookingForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+      });
+
+      // Manejo del formulario
+      document.getElementById('bookingForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          if (!selectedTicketType) {
+              showNotification('Por favor selecciona una localidad de la tabla', 'error');
+              document.getElementById('ticketTable').scrollIntoView({ behavior: 'smooth', block: 'center' });
+              return;
+          }
+
+          const formData = {
+              id: Date.now(),
+              fullName: document.getElementById('fullName').value,
+              email: document.getElementById('email').value,
+              phone: document.getElementById('phone').value,
+              age: document.getElementById('age').value,
+              ticketType: selectedTicketType,
+              ticketName: selectedTicketName,
+              ticketPrice: selectedTicketPrice,
+              preferredDay: document.getElementById('preferredDay').value,
+              ticketQuantity: parseInt(document.getElementById('ticketQuantity').value),
+              totalAmount: selectedTicketPrice * parseInt(document.getElementById('ticketQuantity').value),
+              reservationDate: new Date().toLocaleString('es-CO'),
+              status: 'Confirmado'
+          };
+
+
+// Enviar los datos al servidor PHP y guardar en la base de datos
+fetch('guardar_reserva.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(formData)
+})
+.then(response => response.json())
+.then(result => {
+    if (result.success) {
+        showNotification(`🎉 ¡Reserva confirmada! Hola ${formData.fullName}, tus ${formData.ticketQuantity} boleto(s) de ${formData.ticketName} han sido reservados para el ${formData.preferredDay}. Total: $${formData.totalAmount.toLocaleString('es-CO')}`);
+    } else {
+        showNotification(`❌ Error: ${result.message}`, 'error');
+    }
+})
+.catch(error => {
+    console.error('Error al guardar la reserva:', error);
+    showNotification('❌ Ocurrió un error al conectar con el servidor', 'error');
+});
+
+          
+          // Limpiar formulario y selección
+          document.getElementById('bookingForm').reset();
+          document.querySelectorAll('.ticket-row').forEach(r => {
+              r.classList.remove('selected');
+          });
+          selectedTicketType = null;
+          selectedTicketPrice = 0;
+          selectedTicketName = '';
+      });
+
+      // Mostrar notificaciones
+      function showNotification(message, type = 'success') {
+          const notification = document.getElementById('notification');
+          const notificationContent = notification.querySelector('.notification-content');
+          
+          notificationContent.textContent = message;
+          notification.style.background = type === 'error' 
+              ? 'linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%)'
+              : 'linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%)';
+          
+          notification.classList.add('show');
+          
+          // Auto-cerrar después de 5 segundos
+          clearTimeout(window.notificationTimeout);
+          window.notificationTimeout = setTimeout(() => {
+              closeNotification();
+          }, 5000);
+      }
+
+      // Cerrar notificación
+      function closeNotification() {
+          const notification = document.getElementById('notification');
+          notification.classList.remove('show');
+          clearTimeout(window.notificationTimeout);
+      }
+
+      // Efectos de animación al cargar
+      window.addEventListener('load', function() {
+          document.body.style.animation = 'fadeIn 1s ease';
+      });
+  </script>
+
+  <script>
+  fetch('obtener_reservas.php')
+    .then(response => response.json())
+    .then(data => {
+      if (data.error) {
+        console.warn('Error:', data.error);
+        return;
+      }
+
+      const reservasContainer = document.getElementById('reservasContainer');
+      reservasContainer.innerHTML = '';
+
+      data.forEach(reserva => {
+        reservasContainer.innerHTML += `
+          <div class="reserva-card">
+            <h4>${reserva.nombre_completo}</h4>
+            <p><b>Día:</b> ${reserva.dia_preferido}</p>
+            <p><b>Boleta:</b> ${reserva.tipo_boleta} (${reserva.nombre_boleta})</p>
+            <p><b>Cantidad:</b> ${reserva.cantidad}</p>
+            <p><b>Total:</b> $${parseFloat(reserva.total).toLocaleString('es-CO')}</p>
+            <p><b>Estado:</b> ${reserva.estado}</p>
+          </div>
+        `;
+      });
+    })
+    .catch(err => console.error('Error al cargar reservas:', err)); 
+    </script>
+</body>
+</html>

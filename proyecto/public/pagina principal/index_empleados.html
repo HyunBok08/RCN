@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RCN Empleados</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .rcn-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo img {
+      height: 50px;
+      filter: brightness(1.2);
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .main-nav button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      font-weight: 500;
+    }
+
+    .main-nav button:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #00ffcc;
+    }
+
+    .logout-btn {
+      background: linear-gradient(45deg, #00ffcc, #00d4aa);
+      color: #000;
+      border: none;
+      border-radius: 25px;
+      padding: 0.5rem 1.5rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .logout-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 255, 204, 0.3);
+    }
+
+    /* CAROUSEL */
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: 1400px;
+      margin: 2rem auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 500px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      color: white;
+      padding: 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .slide h2 {
+      font-size: 48px;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .slide p {
+      font-size: 20px;
+      margin-bottom: 25px;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255, 255, 255, 0.2);
+      border: none;
+      padding: 15px 20px;
+      cursor: pointer;
+      font-size: 24px;
+      z-index: 10;
+      border-radius: 50%;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    .arrow:hover {
+      background-color: rgba(0, 255, 204, 0.8);
+      color: #000;
+    }
+
+    .left {
+      left: 20px;
+    }
+
+    .right {
+      right: 20px;
+    }
+
+    .dots {
+      text-align: center;
+      margin-top: 15px;
+      margin-bottom: 40px;
+    }
+
+    .dot {
+      display: inline-block;
+      height: 12px;
+      width: 12px;
+      margin: 0 6px;
+      background-color: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background-color: #00ffcc;
+      transform: scale(1.2);
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 30px;
+    }
+
+    .welcome-section {
+      text-align: center;
+      margin-bottom: 60px;
+      color: white;
+    }
+
+    .welcome-section h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #00ffcc, #00d4aa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .welcome-section p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ABOUT GRID */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .about-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 35px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      color: white;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+      border-color: #00ffcc;
+      box-shadow: 0 10px 30px rgba(0, 255, 204, 0.2);
+    }
+
+    .about-card h2 {
+      color: #00ffcc;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .about-card .icon {
+      font-size: 2rem;
+    }
+
+    .about-card p {
+      line-height: 1.8;
+      opacity: 0.9;
+      font-size: 1.05rem;
+    }
+
+    /* FULL WIDTH CARD */
+    .full-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 30px;
+      color: white;
+    }
+
+    .full-card h2 {
+      color: #00ffcc;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .full-card p {
+      line-height: 1.8;
+      opacity: 0.9;
+      font-size: 1.05rem;
+      text-align: justify;
+    }
+
+    /* GALLERY SECTION */
+    .gallery-section {
+      margin: 60px 0;
+    }
+
+    .gallery-section h2 {
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #00ffcc, #00d4aa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gallery-section > p {
+      color: white;
+      text-align: center;
+      opacity: 0.9;
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-item {
+      position: relative;
+      height: 350px;
+      border-radius: 15px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: #00ffcc;
+      box-shadow: 0 15px 40px rgba(0, 255, 204, 0.3);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+      padding: 20px;
+      transform: translateY(100%);
+      transition: all 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+
+    .gallery-overlay h3 {
+      color: #00ffcc;
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .gallery-overlay p {
+      color: white;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    /* STATS SECTION */
+    .stats-section {
+      background: rgba(0, 255, 204, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 60px 40px;
+      border-radius: 15px;
+      margin: 60px 0;
+      border: 1px solid rgba(0, 255, 204, 0.3);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-item {
+      color: white;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #00ffcc;
+      margin-bottom: 10px;
+      text-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* FOOTER */
+    .rcn-footer {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 40px 20px 20px;
+      color: white;
+    }
+
+    .rcn-footer p {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 40px;
+      font-size: 1.5rem;
+    }
+
+    .icons span {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .icons span:hover {
+      transform: scale(1.2);
+      filter: drop-shadow(0 0 10px #00ffcc);
+    }
+
+    .footer-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto 30px;
+    }
+
+    .footer-columns h4 {
+      color: #00ffcc;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+
+    .footer-columns ul {
+      list-style: none;
+    }
+
+    .footer-columns li {
+      margin-bottom: 10px;
+      opacity: 0.8;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .footer-columns li:hover {
+      opacity: 1;
+      color: #00ffcc;
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-bottom p {
+      margin: 10px 0;
+      opacity: 0.7;
+    }
+
+    .product {
+      font-weight: bold;
+      color: #00ffcc !important;
+    }
+
+    @media (max-width: 768px) {
+      .slide {
+        height: 400px;
+        padding: 30px;
+      }
+
+      .slide h2 {
+        font-size: 32px;
+      }
+
+      .slide p {
+        font-size: 16px;
+      }
+
+      .welcome-section h1 {
+        font-size: 2rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .main-nav {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item {
+        height: 300px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="rcn-header">
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Logo_RCN_Televisi%C3%B3n.png" alt="RCN Logo" />
+    </div>
+    <nav class="main-nav">
+      <button onclick="navigateTo('index_empleados.html')">Inicio</button>
+      <button onclick="navigateTo('servicios_empleados.html')">Servicios</button>
+      <button onclick="navigateTo('https://www.canalrcn.com/co')">Canal RCN</button>
+    </nav>
+    <a href="logout.php" class="logout-btn">Cerrar sesión</a>
+  </header>
+
+  <!-- CAROUSEL -->
+  <div class="carousel">
+    <div class="slides" id="slideContainer">
+      <div class="slide" style="background-image: url('https://www.kienyke.com/sites/default/files/styles/interna_contenido_xl_l_m/public/2025-06/masterchef_0.webp?itok=5Pyi55ak');">
+        <div class="slide-content">
+          <h2>Noticias en Vivo</h2>
+          <p>Mantente informado con la mejor cobertura noticiosa de Colombia</p>
+        </div>
+      </div>
+      <div class="slide" style="background-image: url('https://loyalty-imagenes.canalrcn.com/loyalty/images/strapi/dario_gomez_el_rey_del_despecho_elenco_503c251ae3.jpg');">
+        <div class="slide-content">
+          <h2>Señal que Conecta Corazones</h2>
+          <p>Entretenimiento de calidad para toda la familia</p>
+        </div>
+      </div>
+      <div class="slide" style="background-image: url('https://imagenes.noticiasrcn.com/cms/2024/11/06144947/campana-de-aspirantes-a-la-casa-de-los-famosos.webp?w=960');">
+        <div class="slide-content">
+          <h2>Señal que Conecta Corazones</h2>
+          <p>Entretenimiento de calidad para toda la familia</p>
+        </div>
+      </div>
+      <div class="slide" style="background-image: url('https://imagenes.noticiasrcn.com/cms/2025/06/13114506/fecha-y-hora-confirmada-del-gran-estreno-de-masterchef-celebrity-colombia-2025-en-canal-rcn.webp?w=960');">
+        <div class="slide-content">
+          <h2>Señal que Conecta Corazones</h2>
+          <p>Entretenimiento de calidad para toda la familia</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="arrow left" onclick="moveSlide(-1)">&#10094;</button>
+    <button class="arrow right" onclick="moveSlide(1)">&#10095;</button>
+  </div>
+
+  <div class="dots" id="dots"></div>
+
+  <!-- CONTAINER -->
+  <div class="container">
+    <!-- WELCOME -->
+    <div class="welcome-section">
+      <h1>🎙️ Bienvenido a RCN Radio</h1>
+      <p>Un ecosistema integrado de comunicación que produce experiencias multimedia innovadoras para entretener, educar e informar a Colombia y el mundo.</p>
+    </div>
+
+    <!-- ABOUT GRID -->
+    <div class="about-grid">
+      <div class="about-card">
+        <h2><span class="icon">📻</span> Nosotros</h2>
+        <p>RCN Radio es un ecosistema integrado por radio hablada, musical, marketing online, generación de contenidos, mercadeo social y experiencias BTL. Cuenta con 12 sistemas radiales, portales y aplicaciones web, redes sociales y streaming de audio.</p>
+      </div>
+
+      <div class="about-card">
+        <h2><span class="icon">🎯</span> Misión</h2>
+        <p>Producir experiencias multimedia, interactuando a través de contenidos innovadores, para entretener, educar e informar, agregándole valor a la sociedad.</p>
+      </div>
+
+      <div class="about-card">
+        <h2><span class="icon">🚀</span> Visión</h2>
+        <p>Ser la primera opción como medio de comunicación para los oyentes, usuarios y anunciantes.</p>
+      </div>
+    </div>
+
+    <!-- POLÍTICA DE SOSTENIBILIDAD -->
+    <div class="full-card">
+      <h2>🌱 Política de Sostenibilidad</h2>
+      <p>En RCN Radio nos interesa ser cada vez más rentables, tener más oyentes, usuarios y anunciantes, atraer y retener al mejor talento, protegiendo el medio ambiente y prestándole el mejor servicio posible al país. Desde el proceso de responsabilidad social contribuimos a esta política coordinando las iniciativas de movilización social, las donaciones, la inversión social, y apoyando la formación del talento involucrado en la producción para que los contenidos sean sanos y útiles.</p>
+    </div>
+
+    <!-- PILLARS GRID -->
+    <div class="about-grid">
+      <div class="about-card">
+        <h2><span class="icon">📺</span> Contenidos Relevantes</h2>
+        <p>En RCN somos conscientes de la influencia que pueden ejercer nuestros contenidos en la sociedad. Por eso trabajamos cada día para garantizar una programación de la más alta calidad, regida por principios éticos y de servicio a la comunidad comprometidos con el desarrollo de nuestro país.</p>
+      </div>
+
+      <div class="about-card">
+        <h2><span class="icon">⚖️</span> Gobierno Corporativo</h2>
+        <p>En RCN garantizamos el buen gobierno corporativo como marco de una gestión transparente e integral de negocio. Aplicando los más altos estándares éticos en todas nuestras actuaciones y cumpliendo con los requisitos legales con todas nuestras partes interesadas.</p>
+      </div>
+
+      <div class="about-card">
+        <h2><span class="icon">👥</span> Talento Humano</h2>
+        <p>En RCN contamos con un talento humano competente que fortalece una cultura enfocada en la innovación y en la excelencia operacional, promoviendo el desarrollo integral de los trabajadores. Estamos enfocados en la mejora continua del Sistema Integrado de Gestión con el fin de entregar productos y servicios de alta calidad.</p>
+      </div>
+
+      <div class="about-card">
+        <h2><span class="icon">🌍</span> Medio Ambiente</h2>
+        <p>En RCN estamos comprometidos con la protección del medio ambiente, lo cual nos permite ganar competitividad y eficiencia en la operación. Promovemos el desarrollo sostenible como un factor presente en todas nuestras actuaciones. Por eso, controlamos y mitigamos los riesgos e impactos ambientales relacionados con nuestra operación.</p>
+      </div>
+
+      <div class="about-card">
+        <h2><span class="icon">📈</span> Crecimiento Rentable</h2>
+        <p>En RCN creamos valor y rentabilidad para nuestros accionistas con principios éticos y sostenibles para gestionar eficiente y eficazmente los recursos, mejorar la rentabilidad del negocio, mantener nuestra participación en el sector radio, incrementar la participación de RCN Radio en el mercado de medios tradicionales.</p>
+      </div>
+    </div>
+
+    <!-- STATS SECTION -->
+    <div class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">12</div>
+          <div class="stat-label">Sistemas Radiales</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Cobertura Nacional</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">+1M</div>
+          <div class="stat-label">Oyentes Diarios</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">70+</div>
+          <div class="stat-label">Años de Historia</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY SECTION -->
+    <div class="gallery-section">
+      <h2>📸 Nuestra Galería</h2>
+      <p>Conoce más sobre nuestras instalaciones, eventos y equipo de trabajo</p>
+      
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://img.lalr.co/cms/2019/01/14171255/RCN-Televisi%C3%B3n-1-1.jpg?size=sm" alt="Instalaciones RCN">
+          <div class="gallery-overlay">
+            <h3>Canal RCN</h3>
+            <p>Av. de las Américas #65-82 Portería 2, Puente Aranda, Bogotá, Cundinamarca</p>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://imagenes.noticiasrcn.com/ImgNoticias/redaccion_11122020.jpg?w=960" alt="Imagen 2">
+          <div class="gallery-overlay">
+            <h3>RCN</h3>
+            <p>a 65-86, Cl. 10 #65-2, Bogotá</p>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://www.colombiainforma.info/wp-content/uploads/2025/08/RCN-Cadena-Basica-1.jpg" alt="Imagen 3">
+          <div class="gallery-overlay">
+            <h3>RCN Radio</h3>
+            <p>Calle 37 # 13A-19, Santa Fe, Bogotá, Colombia. </p>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://i.superlike.com/cms/2025/10/15113104/megaland-boletas.jpg?w=680" alt="Imagen 4">
+          <div class="gallery-overlay">
+            <h3>Megaland 2025</h3>
+            <p> El estadio Nemesio Camacho El Campín</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="rcn-footer">
+    <p>Síguenos por nuestras redes</p>
+    <div class="icons">
+      <span>📘</span>
+      <span>✖️</span>
+      <span>📸</span>
+      <span>🎵</span>
+      <span>🟢</span>
+      <span>▶️</span>
+    </div>
+
+    <div class="footer-columns">
+      <div>
+        <h4>Portal Corporativo</h4>
+        <ul>
+          <li>Atención al televidente</li>
+          <li>Responsabilidad Social</li>
+          <li>Prensa RCN</li>
+          <li>Línea ética</li>
+          <li>Atención al inversionista</li>
+          <li>Código de autorregulación</li>
+          <li>OBA</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nuestros Portales</h4>
+        <ul>
+          <li>Canal RCN</li>
+          <li>Zona interactiva</li>
+          <li>Noticias RCN</li>
+          <li>SuperLike</li>
+          <li>Market RCN</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Portales Aliados</h4>
+        <ul>
+          <li>Estudios RCN</li>
+          <li>RCN Comerciales</li>
+          <li>RCN Radio</li>
+          <li>La República</li>
+          <li>Win Sports</li>
+          <li>NTN 24</li>
+          <li>TDT</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Términos de Uso | Política de privacidad | Ayuda</p>
+      <p class="product">Un producto de Canal RCN TELEVISIÓN 2025</p>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+    const slideContainer = document.getElementById("slideContainer");
+    const dotsContainer = document.getElementById("dots");
+
+    // Crear dots
+    slides.forEach((_, index) => {
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.onclick = () => showSlide(index);
+      dotsContainer.appendChild(dot);
+    });
+
+    function showSlide(index) {
+      if (index >= slides.length) currentSlide = 0;
+      else if (index < 0) currentSlide = slides.length - 1;
+      else currentSlide = index;
+
+      slideContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+      updateDots();
+    }
+
+    function updateDots() {
+      const dots = document.querySelectorAll('.dot');
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlide);
+      });
+    }
+
+    function moveSlide(direction) {
+      showSlide(currentSlide + direction);
+    }
+
+    // Auto-play carousel
+    setInterval(() => {
+      moveSlide(1);
+    }, 5000);
+
+    function navigateTo(page) {
+      window.location.href = page;
+    }
+
+    // Inicializar
+    showSlide(currentSlide);
+  </script>
+
+</body>
+</html>
